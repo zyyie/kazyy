@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nature Gallery</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    >
+    <style>
+      .nav-glass {
+        background-color: rgba(255, 255, 255, 0.65);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+      }
+      #hero {
+        position: relative;
+        width: 100%;
+        height: 650px;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      #hero video {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        min-width: 100%;
+        min-height: 100%;
+        transform: translate(-50%, -50%);
+        object-fit: cover;
+      }
+      .hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(180deg, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.55));
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        color: #fff;
+        text-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      }
+      .gallery-grid .tile {
+        position: relative;
+        display: block;
+        border-radius: 1rem;
+        overflow: hidden;
+      }
+      .gallery-grid .tile img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+        transition: transform 0.4s ease;
+      }
+      .gallery-grid .tile:hover img {
+        transform: scale(1.08);
+      }
+      .gallery-grid .tile span {
+        position: absolute;
+        left: 16px;
+        bottom: 14px;
+        color: #fff;
+        letter-spacing: 0.03em;
+        font-weight: 600;
+        text-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+      }
+    </style>
+  </head>
+  <body class="bg-light">
+    <div class="container-fluid p-0">
+      <div class="container-lg p-0">
+        <div
+          class="p-4 px-xl-5 rounded-5 nav-glass"
+          style="position:fixed;top:12px;left:20px;right:20px;z-index:9999;transition:all .5s;"
+        >
+          <div class="d-flex flex-column flex-lg-row justify-content-between align-items-center">
+            <div class="d-flex align-items-center">
+              <img
+                src="assets/logo.png"
+                alt="Nature Gallery Logo"
+                style="max-height:72px;width:auto;"
+              >
+              <div class="ms-3 d-flex flex-column" style="line-height:1.2;">
+                <span class="fw-bold fs-4 text-body">Islands Gallery</span>
+                <small class="text-secondary">Bootstrap Activity · Gallery Loop</small>
+              </div>
+            </div>
+            <div class="d-flex flex-row mt-3 mt-lg-0 flex-wrap justify-content-center align-items-center" style="gap:.75rem;">
+              <a href="#hero" class="text-body" style="text-decoration:none;"><small>Home</small></a>
+              <a href="#featured" class="text-body" style="text-decoration:none;"><small>Overview</small></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section id="hero">
+      <video autoplay muted loop playsinline>
+        <source src="assets/BG.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="container text-center hero-content h-100 d-flex flex-column justify-content-center align-items-center">
+        <p class="text-uppercase fw-semibold mb-2">Philippine Island Stories</p>
+        <h1 class="display-4 fw-bold">Nature travel vibes: Batanes • Palawan • Batangas.</h1>
+        <p class="lead mx-auto" style="max-width:640px;">
+          From the north’s green hills to the south’s island blues — your journey to nature begins here
+        </p>
+
+      </div>
+    </section>
+
+    <div class="container mt-5 mb-5" id="featured" style="scroll-margin-top:140px;">
+      <div class="row">
+        <div class="col-12 text-center">
+          <p class="text-primary fw-semibold mb-1">Philippine Nature Gallery</p>
+          <div class="display-5 fw-bold mb-3">Featured Destinations</div>
+          <p class="text-secondary mb-4">
+            Discover the breathtaking beauty of the Philippines through these stunning landscapes and cultural landmarks.
+          </p>
+        </div>
+      </div>
+      <div class="row g-3 g-lg-4 gallery-grid" id="home-grid"></div>
+    </div>
+
+    <div class="container-fluid mt-4 p-5 shadow-sm text-center border-top rounded-top-5 bg-white">
+      <div class="row">
+        <div class="col">
+          <div class="h3">See you on the next island</div>
+          <div class="my-4 text-primary">
+            <small>Prepared with Bootstrap 5.3.8</small>
+          </div>
+          <div class="text-secondary">Polytechnic University of the Philippines · Sto. Tomas Branch</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const imageFiles = [
+        "Barracuda Lake in Coron.jpg",
+        "Basco or Naidi Lighthouse.jpg",
+        "Cape Santiago Lighthouse in Calatagan.jpg",
+        "Chavayan Stone House Village.jpg",
+        "Coron Bay Shipwrecks.jpg",
+        "Fortune Island in Nasugbu Batangas.jpg",
+        "Honesty Coffee Shop.jpg",
+        "House of Dakay.png",
+        "Island Hopping Honda Bay in Puerto Princesa.jpg",
+        "Kayangan Lake in Coron.jpg",
+        "Maquinit Hot Spring in Coron.jpg",
+        "Masasa Beach Tingloy.jpg",
+        "Mountain Cliff El Nido.avif",
+        "Mt. Batulao.jpg",
+        "Mt. Maculot.jpg",
+        "Nacpan Beach.jpg",
+        "Puerto Princesa Underground River.png",
+        "Rolling Hills.jpg",
+        "Sabtang Morong Beach.jpg",
+        "Small and Big Lagoon.jpg",
+        "Snake Island in El Nido.jpg",
+        "Sombrero Island.jpg",
+        "Taal Lake.jpg",
+        "Taal Volcano.jpg",
+        "Tukon Chapel or Mt. Carmel Church.jpg",
+        "Twin Lagoon in Coron.jpg",
+        "Valugan Boulder Beach.jpg"
+      ];
+
+      const homeGrid = document.getElementById("home-grid");
+
+      for (let i = 0; i < imageFiles.length; i += 1) {
+        const file = imageFiles[i];
+        const label = file.replace(/\.[^/.]+$/, "");
+        const encodedSrc = encodeURI(`assets/${file}`);
+        const homeCol = document.createElement("div");
+        homeCol.className = "col-6 col-md-4 col-lg-3";
+        homeCol.innerHTML = `
+          <a href="#featured" class="tile" aria-label="${label}">
+            <img src="${encodedSrc}" alt="${label}">
+            <span>${label}</span>
+          </a>
+        `;
+        homeGrid.appendChild(homeCol);
+      }
+    </script>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>
+
